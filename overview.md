@@ -25,3 +25,4 @@
    - Workflow: Managing the process of care, and technical artifacts to do with obligation management
    - Financial: Billing and Claiming support
    - Clinical Reasoning: Clinical Decision Support and Quality Measures
+8. While intended to be consumable by a variety of audiences, the FHIR specification is targeted to the implementation community - those who will actually write the software that uses the specification. For this reason, information that is not essential to the implementation process, such as considered alternatives, points of contention, future plans, etc. have been excluded from this specification
