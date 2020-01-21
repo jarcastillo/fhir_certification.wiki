@@ -24,4 +24,4 @@ Este módulo sirve para definir las bases del estándar
 
 Apuntes importantes:
 
-1.[http://hl7.org/fhir/overview.html]()
+1. [http://hl7.org/fhir/overview.html]()
