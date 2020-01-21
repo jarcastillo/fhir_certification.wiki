@@ -1,3 +1,7 @@
-## Listado de items a repa
+# Listado de items a repasar del módulo
 
-# Objetivo del modulo
+## Objetivo principal de este módulo
+
+Apuntes importantes:
+
+1.[http://hl7.org/fhir/overview.html]()
