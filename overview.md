@@ -1,0 +1,3 @@
+# Apuntes principales
+
+1. 
