@@ -29,4 +29,4 @@ FHIR (Fast Healthcare Interoperability Resources) is designed to enable informat
      1. Versioning and .meta.version are not supported (and usually, .meta.lastUpdated is not supported either)
      2. Versioning and the VersionId meta-property are supported, but a history of old versions is not kept.
      3. Versioning and the VersionId meta-property are supported, and a history of old versions is available
-   - Business version: 
+   - Business version: Content Version
