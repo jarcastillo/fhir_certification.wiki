@@ -8,3 +8,6 @@ At its core, FHIR contains two primary components:
 **FHIR resources and RESTful APIs represent the “Physical Models” and “Interface Implementations” within the Platform Specific Specifications layer of the Information Models and the Behavioral Models Viewpoints, respectively.**
 
 ## Architecture Frameworks and FHIR Alignment
+ - TOGAF: FHIR addresses aspects of architecture views related to information model definition and data exchange [ver](https://www.opengroup.org/togaf)
+ - ZachMan: FHIR fits within the What and the How dimensions of the Architect, Engineer and Technician Perspectives [ver](https://www.zachman.com/)
+- SAIF: FHIR resources and RESTful APIs represent the “Physical Models” and “Interface Implementations” within the Platform Specific Specifications layer of the Information Models and the Behavioral Models Viewpoints, respectively [ver](http://www.hl7.org/implement/standards/product_brief.cfm?product_id=3)
