@@ -53,3 +53,9 @@ Component definitions:
   - if most systems treat something as a single concept, that suggests a single resource; if most systems treat something as distinct concepts, then that suggests multiple resources
   - if two different uses of a "resource" would result in wildly different interpretations of what constitutes "core" then that suggests two resources might be appropriate.
 - There is a bias towards fewer resources rather than more
+
+The framework serves three primary purposes:
+
+1- Organize resource for navigation and identification
+2- Classify resources into categories based on common sense groupings or patterns describing expected structures and/or behaviors amongst resources in the same category
+3- Disseminate resources across layers to stratify relative common-ness with the most common resources in the top layers
