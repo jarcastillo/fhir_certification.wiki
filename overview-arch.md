@@ -20,3 +20,36 @@ FHIR’s primary purpose is to address interoperability with well-structured, ex
 3. Performance – FHIR resources are lean and suitable for exchange across the network.
 4. Data Fidelity – FHIR is strongly typed and has mechanisms built in for clinical terminology linkage and validation. 
 5. Implementability – One of the driving forces for FHIR is the need to create a standard with high adoption across disparate developer communities. FHIR is easily understood and readily implemented using industry standards and common mark-up and data exchange technologies.
+
+## FHIR Decomposition
+
+Component definitions:
+
+- FHIR Information Model
+  - Base Classes: Element and Resource
+  - Definitions for Base Classes: ElementDefinition and StructureDefinition
+  - Data Types
+- FHIR Conformance Model
+  - Capability Statement
+  - Profile
+- FHIR Terminology
+  - Code System
+  - Value Set
+- FHIR Usage
+  - REST API
+
+##  Architectural Considerations
+
+- Resources should have a clear boundary; one that matches one or more logical transaction scopes
+- Resources should differ from each other in meaning, not just in usage (e.g., each different way to use a lab report should not result in a different resource)
+- Resources need to have a natural identity
+- Most resources should be very common and used in many different business transactions
+- Resources should not be specific or detailed enough to preclude support for a wide range of business transactions
+- Resources should be mutually exclusive [this is a very important consideration that helps to reduce redundancy and ambiguity]
+- Resources should use other resources, but they should be more than just compositions of other resources; each - - resource should introduce novel content
+- Resources should be organized into a logical framework based on the commonality of the resource and what it links to (see resource framework below)
+- Resources should be large enough to provide meaningful context; resources that contain only a few attributes are likely too small to provide meaningful business value
+- Resources should reflect general usage:
+  - if most systems treat something as a single concept, that suggests a single resource; if most systems treat something as distinct concepts, then that suggests multiple resources
+  - if two different uses of a "resource" would result in wildly different interpretations of what constitutes "core" then that suggests two resources might be appropriate.
+- There is a bias towards fewer resources rather than more
