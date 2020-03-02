@@ -6,10 +6,10 @@ FHIR does not need to be used for the execution of workflow. Orders, care plans,
 
 FHIR defines 3 category resources involved in activities, each one has "patterns" These patterns provide standard elements that are typical for most resources of each category:
 
-1- Definitions: Resources that define something that can potentially happen in a patient and time-independent manner
- 1.1: ActivityDefinition: This resource allows for the definition of some activity to be performed, independent of a particular patient, practitioner, or other performance context.
- 1.2: OperationDefinition: A formal computable definition of an operation (on the RESTful interface) or a named query (using the search interaction).
- 1.3
+1 - Definitions: Resources that define something that can potentially happen in a patient and time-independent manner
+  1.1: ActivityDefinition: This resource allows for the definition of some activity to be performed, independent of a particular patient, practitioner, or other performance context.
+  1.2: OperationDefinition: A formal computable definition of an operation (on the RESTful interface) or a named query (using the search interaction).
+  1.3
 
 2-
 
