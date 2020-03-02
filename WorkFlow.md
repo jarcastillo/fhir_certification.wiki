@@ -6,11 +6,12 @@ FHIR does not need to be used for the execution of workflow. Orders, care plans,
 
 FHIR defines 3 category resources involved in activities, each one has "patterns" These patterns provide standard elements that are typical for most resources of each category:
 
-1 - Definitions: Resources that define something that can potentially happen in a patient and time-independent manner
-  1.1: ActivityDefinition: This resource allows for the definition of some activity to be performed, independent of a particular patient, practitioner, or other performance context.
-  1.2: OperationDefinition: A formal computable definition of an operation (on the RESTful interface) or a named query (using the search interaction).
-  1.3
-
+1. Definitions: Resources that define something that can potentially happen in a patient and time-independent manner
+   - ActivityDefinition: This resource allows for the definition of some activity to be performed, independent of a particular patient, practitioner, or other performance context.
+   - OperationDefinition: A formal computable definition of an operation (on the RESTful interface) or a named query (using the search interaction).
+   - PlanDefinition: This resource allows for the definition of various types of plans as a sharable, consumable, and executable artifact. The resource is general enough to support the description of a broad range of clinical artifacts such as clinical decision support rules, order sets and protocols.
+   - Questionnaire: A structured set of questions intended to guide the collection of answers from end-users.
+   - Measure: The Measure resource represents a structured, computable definition of a health-related measure such as a clinical quality measure, public health indicator, or population analytics measure
 2-
 
 3-
