@@ -41,6 +41,31 @@ FHIR defines 3 category resources involved in activities, each one has "patterns
    - coverageeligibilityresponse: This resource provides eligibility and plan details from the processing of an CoverageEligibilityRequest resource.
    - DeviceUseStatement: A record of a device being used by a patient where the record is the result of a report from the patient or another clinician.
    - DiagnosticReport : The findings and interpretation of diagnostic tests performed on patients, groups of patients, devices, and locations, and/or specimens derived from these. The report includes clinical context such as requesting and provider information, and some mix of atomic results, images, textual and coded interpretations, and formatted representation of diagnostic reports.
+   - DocumentManifest: A collection of documents compiled for a purpose together with metadata that applies to the collection.
+   - DocumentReference: A reference to a document of any kind for any purpose. Provides metadata about the document so that the document can be discovered and managed. The scope of a document is any seralized object with a mime-type, so includes formal patient centric documents (CDA), clinical notes, scanned paper, and non-patient specific documents like policy text.
+   - Encounter: An interaction between a patient and healthcare provider(s) for the purpose of providing healthcare service(s) or assessing the health status of a patient.
+   - EnrollmentResponse: This resource provides enrollment and plan details from the processing of an EnrollmentRequest resource.
+   - EpisodeOfCare: An association between a patient and an organization / healthcare provider(s) during which time encounters may occur. The managing organization assumes a level of responsibility for the patient during this time.
+   - ExplanationOfBenefit: This resource provides: the claim details; adjudication details from the processing of a Claim; and optionally account balance information, for informing the subscriber of the benefits provided.
+   - FamilyMemberHistory: Significant health conditions for a person related to the patient relevant in the context of care for the patient.
+   - GuidanceResponse: A guidance response is the formal response to a guidance request, including any output parameters returned by the evaluation, as well as the description of any proposed actions to be taken.
+   - ImagingStudy: Representation of the content produced in a DICOM imaging study. A study comprises a set of series, each of which includes a set of Service-Object Pair Instances (SOP Instances - images or other data) acquired or produced in a common context. A series is of only one modality (e.g. X-ray, CT, MR, ultrasound), but a study may have multiple series of different modalities.
+   - Immunization: Describes the event of a patient being administered a vaccine or a record of an immunization as reported by a patient, a clinician or another party.
+  - MeasureReport: The MeasureReport resource contains the results of the calculation of a measure; and optionally a reference to the resources involved in that calculation.
+   - Media: A photo, video, or audio recording acquired or used in healthcare. The actual content may be inline or provided by direct reference.
+   - MedicationAdministration: Describes the event of a patient consuming or otherwise being administered a medication. This may be as simple as swallowing a tablet or it may be a long running infusion. Related resources tie this event to the authorizing prescription, and the specific encounter between patient and health care practitioner.
+   - MedicationDispense: Indicates that a medication product is to be or has been dispensed for a named person/patient. This includes a description of the medication product (supply) provided and the instructions for administering the medication. The medication dispense is the result of a pharmacy system responding to a medication order.
+   - MedicationStatement: A record of a medication that is being consumed by a patient. A MedicationStatement may indicate that the patient may be taking the medication now or has taken the medication in the past or will be taking the medication in the future. The source of this information can be the patient, significant other (such as a family member or spouse), or a clinician
+   - Observation: Measurements and simple assertions made about a patient, device or other subject.
+   - PaymentNotice: This resource provides the status of the payment for goods and services rendered, and the request and response resource references.
+   - PaymentReconciliation: This resource provides the details including amount of a payment and allocates the payment items being paid.
+   - Procedure: An action that is or was performed on or for a patient. This can be a physical intervention like an operation, or less invasive like long term services, counseling, or hypnotherapy.
+   - QuestionnaireResponse: A structured set of questions and their answers. The questions are ordered and grouped into coherent subsets, corresponding to the structure of the grouping of the questionnaire being responded to.
+   - RiskAssessment: An assessment of the likely outcome(s) for a patient or other subject as well as the likelihood of each outcome.
+   - Task: A task to be performed.
+
+
+
 
 # WorkFlow excecution
 FHIR supports the execution of those processes as well. However, FHIR does not define a "one size fits all" solution for workflow architecture. FHIR supports a variety of interoperability paradigms and most of them (REST, Messaging and Services) provide support for driving workflow execution
