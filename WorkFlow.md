@@ -30,6 +30,17 @@ FHIR defines 3 category resources involved in activities, each one has "patterns
    - SupplyRequest: A record of a request for a medication, substance or device used in the healthcare setting.
    - VisionPrescription: An authorization for the provision of glasses and/or contact lenses to a patient.
 3. Events: Resources that express that something has been done and which can potentially be done because of a request
+   - chargeitem: The resource ChargeItem describes the provision of healthcare provider products for a certain patient, therefore referring not only to the product, but containing in addition details of the provision, like date, time, amounts and participating organizations and persons. Main Usage of the ChargeItem is to enable the billing process and internal cost allocation.
+   - claimresponse: This resource provides the adjudication details from the processing of a Claim resource.
+   - ClinicalImpression: A record of a clinical assessment performed to determine what problem(s) may affect the patient and before planning the treatments or management strategies that are best to manage a patient's condition
+   - communication: An occurrence of information being transmitted; e.g. an alert that was sent to a responsible provider, a public health agency that was notified about a reportable condition.
+   - composition: A set of healthcare-related information that is assembled together into a single logical package that provides a single coherent statement of meaning, establishes its own context and that has clinical attestation with regard to who is making the statement. A Composition defines the structure and narrative content necessary for a document. However, a Composition alone does not constitute a document. Rather, the Composition must be the first entry in a Bundle where Bundle.type=document, and any other resources referenced from Composition must be included as subsequent entries in the Bundle (for example Patient, Practitioner, Encounter, etc.).
+   - condition: A clinical condition, problem, diagnosis, or other event, situation, issue, or clinical concept that has risen to a level of concern.
+   - consent: A record of a healthcare consumer’s choices, which permits or denies identified recipient(s) or recipient role(s) to perform one or more actions within a given policy context, for specific purposes and periods of time.
+   - Coverage: Financial instrument which may be used to reimburse or pay for health care products and services. Includes both insurance and self-payment.
+   - coverageeligibilityresponse: This resource provides eligibility and plan details from the processing of an CoverageEligibilityRequest resource.
+   - DeviceUseStatement: A record of a device being used by a patient where the record is the result of a report from the patient or another clinician.
+   - DiagnosticReport : The findings and interpretation of diagnostic tests performed on patients, groups of patients, devices, and locations, and/or specimens derived from these. The report includes clinical context such as requesting and provider information, and some mix of atomic results, images, textual and coded interpretations, and formatted representation of diagnostic reports.
 
 # WorkFlow excecution
 FHIR supports the execution of those processes as well. However, FHIR does not define a "one size fits all" solution for workflow architecture. FHIR supports a variety of interoperability paradigms and most of them (REST, Messaging and Services) provide support for driving workflow execution
