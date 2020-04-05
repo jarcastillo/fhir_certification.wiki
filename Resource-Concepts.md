@@ -2,26 +2,23 @@
 
 ## Objetivo principal de este módulo
 
-Este módulo sirve para definir las bases del estándar
+Este módulo detalla el core de un recurso FHIR
 
-- Principio del core
-- Fuentes
-- FHIR estado
-- Que es un recurso y que tipos
-- Partes principales / Composicion / Elementos
-- Referencia Recursos
-- REST
-- Metada del recurso
-- Versiones/ Conformidad
-- CRUD del recurso
-- Non-CRUD operaciones/Búsquedas
-- Transacciones/Mensajes/Documentos
-- Relaciones con CDA R2
-- Perfiles del recursos y su necesidad
-- Definiciones de extensiones y restricciones
-- Niveles de conformidad
-- **16% del Test**
+- Resource (http://hl7.org/fhir/resource.html)
+- Conformance Rules (http://hl7.org/fhir/conformance-rules.html)
+- Resource Life Cycles (http://hl7.org/fhir/lifecycle.html)
+- References between Resources (http://hl7.org/fhir/references.html) 
+- Narrative (http://hl7.org/fhir/narrative.html)
+- Extensibility (http://hl7.org/fhir/extensibility.html)
+- Change Management and Versioning (http://hl7.org/fhir/versions.html)
+- RESTful API (http://hl7.org/fhir/http.html)
+- Search (http://hl7.org/fhir/search.html)
+- Profiling FHIR (http://hl7.org/fhir/profiling.html)
+- Terminologies (http://hl7.org/fhir/terminologies.html)
+- Validating Resources (http://hl7.org/fhir/validation.html)
+
+- ** 20% del Test**
 
 Apuntes importantes:
 
-1. [http://hl7.org/fhir/overview.html](https://github.com/jarcastillo/fhir_certification/wiki/overview)
+1. [http://hl7.org/fhir/overview.html](https://github.com/jarcastillo/fhir_certification/wiki/resource)
