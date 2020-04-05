@@ -38,6 +38,8 @@ Component definitions:
 - FHIR Usage
   - REST API
 
+Imagen Parche [ver](http://hl7.org/fhir/layout.png)
+
 ##  Architectural Considerations
 
 - Resources should have a clear boundary; one that matches one or more logical transaction scopes
