@@ -1,0 +1,47 @@
+# Apuntes principales
+
+A resource is an entity that:
+
+- has a known identity (a URL) by which it can be addressed
+- identifies itself as one of the types of resource defined in this specification
+- contains a set of structured data items as described by the definition of the resource type
+- has an identified version that changes if the contents of the resource change
+
+It's represented by differentes types of formats:
+ - XML
+ - JSON
+ - RDF: Resource Description Framework
+
+In the FHIR documentation resources are represented in many ways
+
+- a hierarchical table that presents a logical view of the content
+- a UML diagram that summarizes the content graphically
+- a pseudo-XML syntax that provides a visual sense of what the end resource instances will look like in XML
+- a pseudo-JSON syntax that provides a visual sense of what the end resource instances will look like in JSON
+- a pseudo-Turtle syntax that provides a visual sense of what the end resource instances will look like in Turtle
+
+The following optional elements and properties are defined for all resources:
+
+- An identity
+- Meta data
+- A base language
+- A reference to "Implicit Rules"
+
+Resource Identity 
+There are two different ways to identify a resource:
+
+- By a "Location" URL that identifies where is can be accessed (based on the "Logical ID"). This location will be change as it is copied/moved around
+- By some inherent identifier ("Business Identifier" or "Canonical URL") that is part of the resource and remains fixed as it is copied/moved around
+
+Each resource has an id element which contains the "logical id" of the resource assigned by the server responsible for storing it. When a resource is copied from one server to another server, the copy might or might not keep the same logical id on the new server. This depends on replication and server policy. For further details, see Managing Resource Identity (including "Consistent Resource Identification"). Ids can be up to 64 characters long, and contain any combination of upper and lowercase ASCII letters, numerals, "-" and ".".
+
+Besides logical id, many resources representation carries common identifiers that identify the underlying concept (also called "real world entity") consistently across all contexts of use. This is known as the business identifier, and is found in the identifier element, which has the type Identifier.
+
+Some resource types have a defined element url which is the 'canonical URL' that always identifies the resource. This is a special kind of Business Identifier. Note that the element actually contains a URI, but is named url for legacy reasons.
+
+The canonical URL serves as a stable logical identifier for the resource, and is the preferred way to reference a conformance or knowledge resource.
+
+## Language
+Each resource may have a language element that specifies the base language of the content using a code defined in BCP 47 . The language element is provided to support indexing and accessibility (e.g. text-to-speech use the language tag).
+
+If a language is specified, it should also be specified on the Narrative Text. The html language tag in the narrative is used when processing the narrative. The language tag on the resource is provided so that applications processing the data in the resource can specify the language of any alternate presentations generated from the data.
