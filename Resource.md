@@ -88,11 +88,34 @@ Resources contain two types of references to other resources:
   The general references are handled by the Reference type. which contains at least one of a reference (literal reference), an identifier (logical reference), and a display (text description of target). In addition, it may contain a target type.
   - Target Type 
      In resources, a Reference always point to another resource, which has a fixed and known type. If appropriate, this type can be specified in the reference itself.
+     ```
      "subject": {
      "reference" : "http://someserver/some-path",
      "type" : "Patient"
      }
+    ´´´
      When the type is provided directly, it SHALL agree with the type determined by resolving the resource.
 
+  - Literal References 
+   The reference is the key element - resources are identified and addressed by their URL. It contains a URL that 
+  is either
+  - an absolute URL
+  - a relative URL, which is relative to the Service Base URL, or, if processing a resource from a bundle, which is relative to the base URL implied by the Bundle.entry.fullUrl (see Resolving References in Bundles)
 
+  - Logical References 
+     In many contexts where FHIR is used, applications building a resource may know an identifier for the target of the reference, but there is no way for the application to convert this to a literal reference that directly references an actual resource. This situation may arise for several reasons:
+
+    - There is no server exposing any such resource. This is often the case with national identifiers (e.g. US SSN or NPI), and such identifiers are widely used
+    - The server that exposes the resource is not available to the source application, so it has no way to resolve an identifier to a reference
+    - The application is not in a RESTful environment - it is creating a message or a document
+   ```
+A logical reference to the Patient with an SSN of 000111111:
+
+  <patient>
+    <identifier>
+      <system value="http://hl7.org/fhir/sid/us-ssn" />
+      <value value="000111111" />
+    </identifier>
+  </patient>
+   ```
 - Canonical references - references to resources by their canonical URL 
