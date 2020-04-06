@@ -52,3 +52,19 @@ The entity availability life cycle indicates if the resource, or the entity desc
 
 ### Clinical Status Life Cycle 
 Clinical status is somewhat different than the previous status values, since it does not deal with workflow or lifecycle. Instead, it indicates how evidence is affecting a clinical interpretation.
+
+## Current Resource Lists 
+Many clinical systems maintain current lists of some kind of resources for a patient. Some of the commonly maintained lists include:
+
+- Current Problem List: a list of the problems that are of concern for care of the patient
+- Current Medication List: a list of the medications that a patient is known to be on at the current time
+
+Because of the way that resources are used, there is no simple way to determine, from examination of a resource, whether it is 'current' or not. Take, as an example, the Condition resource. In a typical EHR, condition resources might be published on the RESTful interface for the following reasons:
+
+- to represent an item in a patient's curated problem list
+- to represent a complaint or a diagnosis from an encounter record
+- to represent a problem for investigation provided by a diagnostic system as part of a ServiceRequest/DiagnosticReport pair
+- the resources were received from another system as part of a referral package, and were current for that system when they were received
+
+## Entered in Error Summary 
+The entered-in-error state indicates the resource was created accidentally and should be ignored. This state can apply to resources created by manual entry. It is usually not associated with the Clinical Workflow Process life cycle, but can be associated with the Request/Order and the Entity Availability life cycles.
