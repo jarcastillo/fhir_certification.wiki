@@ -70,3 +70,29 @@ A profile assertion represents a claim that the resource conforms to the identif
 
 ### Security Labels 
 A security label is attached to a resource to provide specific security metadata about the information in the resource. 
+
+
+## References
+
+Many of the defined elements in a resource are references to other resources. Using these references, the resources combine to build a web of information about healthcare.
+
+References are always defined and represented in one direction - from one resource (source) to another (target). The corresponding reverse relationship from the target to the source exists in a logical sense, but is not typically represented explicitly in the target resource
+
+Because resources are processed independently, relationships are not considered to be transitive. For example, if a Procedure resource references a Patient as its subject, and has a Procedure resource as its reason, there is no automatic rule or implication that the condition has the same patient for its subject. Instead, the subject of the condition must be established directly in the Condition resource itself. 
+
+References are made to resource based on their identity; 
+
+Resources contain two types of references to other resources:
+
+- Resource references - general references between resources
+  The general references are handled by the Reference type. which contains at least one of a reference (literal reference), an identifier (logical reference), and a display (text description of target). In addition, it may contain a target type.
+  - Target Type 
+     In resources, a Reference always point to another resource, which has a fixed and known type. If appropriate, this type can be specified in the reference itself.
+     "subject": {
+     "reference" : "http://someserver/some-path",
+     "type" : "Patient"
+     }
+     When the type is provided directly, it SHALL agree with the type determined by resolving the resource.
+
+
+- Canonical references - references to resources by their canonical URL 
