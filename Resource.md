@@ -130,4 +130,17 @@ Resources contain two types of references to other resources:
    This text can be used by any application that cannot resolve the reference to fill out the text portion of a 
    hyperlink referring to the target resource, for instance. It can also save time fetching a target resource  
    and determining how to convert it to a very short textual description.
+
 - Canonical references - references to resources by their canonical URL 
+  - Canonical URLs 
+    Many resource types have a defined element "url" which is the canonical URL that always identifies the resource across all contexts of use. Typically, terminology, conformance or knowledge resources have canonical URLs. The canonical URL is the preferred way to reference a resource instance for the resource types on which it is defined. See Canonical Resource Identity for further information.
+
+References to canonical URLs use the canonical type to refer to the url element on the conformance/knowledge resources (which has the type uri):
+
+<valueSet value="http://hl7.org/fhir/ValueSet/my-valueset"/>
+References of type canonical may include a version, in order be precise about which version of the resource is being referred to. To do this, append the version to the reference with a '|' like this:
+
+<valueSet value="http://hl7.org/fhir/ValueSet/my-valueset|0.8"/>
+This is a version specific reference to a value set. Note that this refers to the ValueSet.version not the ValueSet.meta.versionId. Searching for this on a FHIR server would look like this:
+
+GET fhir/ValueSet?url=http://hl7.org/fhir/ValueSet/my-valueset&version=0.8
