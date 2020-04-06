@@ -109,13 +109,25 @@ Resources contain two types of references to other resources:
     - The server that exposes the resource is not available to the source application, so it has no way to resolve an identifier to a reference
     - The application is not in a RESTful environment - it is creating a message or a document
    ```
-A logical reference to the Patient with an SSN of 000111111:
+    A logical reference to the Patient with an SSN of 000111111:
 
-  <patient>
-    <identifier>
-      <system value="http://hl7.org/fhir/sid/us-ssn" />
-      <value value="000111111" />
-    </identifier>
-  </patient>
+    <patient>
+      <identifier>
+       <system value="http://hl7.org/fhir/sid/us-ssn" />
+       <value value="000111111" />
+     </identifier>
+   </patient>
    ```
+
+   - Reference Description: 
+     Irrespective of whether a literal and/or logical reference is provided, or neither, the display element may be used to provide a very short description of the target resource.
+    ```
+    <custodian>
+     <reference value="Organization/123" />
+     <display value="HL7, Inc" />
+    </custodian>
+    ```
+   This text can be used by any application that cannot resolve the reference to fill out the text portion of a 
+   hyperlink referring to the target resource, for instance. It can also save time fetching a target resource  
+   and determining how to convert it to a very short textual description.
 - Canonical references - references to resources by their canonical URL 
