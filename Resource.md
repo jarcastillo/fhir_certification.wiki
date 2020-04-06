@@ -45,3 +45,16 @@ The canonical URL serves as a stable logical identifier for the resource, and is
 Each resource may have a language element that specifies the base language of the content using a code defined in BCP 47 . The language element is provided to support indexing and accessibility (e.g. text-to-speech use the language tag).
 
 If a language is specified, it should also be specified on the Narrative Text. The html language tag in the narrative is used when processing the narrative. The language tag on the resource is provided so that applications processing the data in the resource can specify the language of any alternate presentations generated from the data.
+
+Any resource that is a DomainResource (all resources except Bundle, Parameters and Binary) may include a human-readable narrative that contains a summary of the resource and may be used to represent the content of the resource to a human.
+
+If narrative is present with a status other than 'empty', it SHALL reflect all content needed for a human to understand the essential clinical and business information for the resource. It SHALL be safe to render only the narrative of the resource without displaying any of the resource's discrete/encoded information. Resource definitions and/or profiles on resources MAY define what content should be represented in the narrative to ensure clinical safety.
+
+## Resource Metadata 
+Each resource contains an element "meta", of type "Meta", which is a set of metadata that provides technical and workflow context to the resource. The metadata items are all optional, though some or all of them may be required in particular implementations or contexts of use.
+
+## There are 3 different versions of interest for a resource:
+
+The Record Version: changes each time the resource changes (usually managed by a server)
+The Business version: changes each time the content in the resources changes (managed by a human author or by business policy)
+The FHIR Version: the version of FHIR in which the resource is represented (controlled by the author of the resource)
