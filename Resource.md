@@ -58,3 +58,15 @@ Each resource contains an element "meta", of type "Meta", which is a set of meta
 The Record Version: changes each time the resource changes (usually managed by a server)
 The Business version: changes each time the content in the resources changes (managed by a human author or by business policy)
 The FHIR Version: the version of FHIR in which the resource is represented (controlled by the author of the resource)
+
+## Tags, Profiles, and Security Labels 
+These 3 metadata attributes are part of the resource, but are never used to keep information that needs to be understood when interpreting the content of a resource; their function is limited to finding and controlling access to the resource, and connecting resources to technical or clinical workflow.
+
+### Tag
+Tags are used to associate additional operational information with the Resources, such as workflow management. A typical use of tagging would be to maintain an informal list of resources that need review.
+
+### Profile Tags 
+A profile assertion represents a claim that the resource conforms to the identified StructureDefinition, which makes rules about what content is allowed to be in a resource. 
+
+### Security Labels 
+A security label is attached to a resource to provide specific security metadata about the information in the resource. 
