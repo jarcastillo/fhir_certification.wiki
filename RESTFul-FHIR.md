@@ -75,3 +75,5 @@ The formal MIME-type for FHIR resources is application/fhir+xml or application/f
 ### The conditional create, update, patch and delete are trial use until further experience is gained with their use. Their status will be reviewed in a future version of FHIR.
 
 ### The create interaction creates a new resource in a server-assigned location. If the client wishes to have control over the id of a newly submitted resource, it should use the update interaction instead. 
+
+### The capabilities interaction retrieves the information about a server's capabilities - which portions of this specification it supports.
