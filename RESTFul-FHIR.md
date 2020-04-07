@@ -1,4 +1,4 @@
-# Apuntes importanten
+# Apuntes importante
 
 FHIR is described as a 'RESTful' specification based on common industry level use of the term REST. In practice, FHIR only supports Level 2 of the REST Maturity model  as part of the core specification, though full Level 3 conformance is possible through the use of extensions.
 
