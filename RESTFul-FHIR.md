@@ -77,3 +77,24 @@ The formal MIME-type for FHIR resources is application/fhir+xml or application/f
 ### The create interaction creates a new resource in a server-assigned location. If the client wishes to have control over the id of a newly submitted resource, it should use the update interaction instead. 
 
 ### The capabilities interaction retrieves the information about a server's capabilities - which portions of this specification it supports.
+
+# FHIR Exchange Module 
+
+FHIR is designed as an interface specification - it specifies the content of the data exchanged between healthcare applications, and how the exchange is implemented and managed. FHIR defines the following methods for exchanging data between systems:
+
+- RESTful API
+  Most common way to use the standar (Stateles Web service that support FHIR resources)
+- Messaging
+  Exchange between systems by sending routed messages from system to system. Example HL7 v.2
+  
+  In FHIR messaging, a "request message" is sent from a source application to a destination application when an 
+ event happens. Events mostly correspond to things that happen in the real world. The request message consists 
+ of a Bundle identified by the type "message", with the first resource in the bundle being a MessageHeader resource.
+  
+  The destination application processes the request and returns one or more response messages which are also a bundle of resources identified by the type "message", with the first resource in each bundle being a MessageHeader resource with a response section that reports the outcome of processing the message and any additional response resources required.
+  
+   This specification ignores the existence of interface engines and message transfer agents that exist between the source and destination. Either they are transparent to the message/transaction content and irrelevant to this specification, or they are actively involved in manipulating the message content (in particular, the source and destination headers are often changed)
+
+- Documents
+- Services
+- Database / Persistent Storage
