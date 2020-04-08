@@ -95,6 +95,24 @@ FHIR is designed as an interface specification - it specifies the content of the
   
    This specification ignores the existence of interface engines and message transfer agents that exist between the source and destination. Either they are transparent to the message/transaction content and irrelevant to this specification, or they are actively involved in manipulating the message content (in particular, the source and destination headers are often changed)
 
+   - Message Exchange Patterns 
+     Each FHIR request message has one or more response messages. There must be at least one response message so that the sender can know that the message was properly received. Multiple response messages SHALL NOT be returned for messages of consequence, and SHOULD not be returned for notifications.
+
+     In principle, source applications are not required to wait for a response to a transaction before issuing a new transaction. However, in many cases, the messages in a given stream are dependent on each other, and must be sent and processed in order. In addition, some transfer methods may require sequential delivery of messages.
+
+   - Synchronous 
+     For this reason, a synchronous exchange pattern - where the sender sends a message, and waits on the same channel for a single response, and then sends the next message - is the easiest to understand and manage:
+
+     - the sender sends a message to the receiver (the server)
+     - the server processes it, and then returns a response
+     - Usually (though not always) the sender waits for the response to the current message before sending the next message
+     This kind of messaging exchange is the most common because it's the simplest to understand.
+
+   - Asynchronous 
+     However synchronous message exchange does not cater for multiple response messages, which may arise when processing queries, and also imposes through-put limitations which may become relevant at high volumes. Additionally, it might not be practical or appropriate to wait for response messages. In these cases, the asynchronous message pattern should be used.
+
+     In Asynchronous messaging, the server acknowledges receipt of the message immediately, and responds to the sender separately. The server may respond more than once to any given message.
+
 - Documents
 - Services
 - Database / Persistent Storage
