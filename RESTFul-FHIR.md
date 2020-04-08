@@ -160,3 +160,5 @@ FHIR is designed as an interface specification - it specifies the content of the
    Finally, it merits mention that not every FHIR implementation benefits from SOA, and vice-versa. The goal of this section is to help implementers navigate based upon their specific considerations to help determine if and to what extent these approaches provide benefits.
   
 - Database / Persistent Storage
+
+   Another way to make use of the resources defined by FHIR is to store them natively in a database or persistent store, where different applications or modules write and read the resources as part of their implementation.
