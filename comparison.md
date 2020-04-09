@@ -14,5 +14,9 @@ Segments can be composed into repeating and/or optional collections called "grou
 - optional RXR segments describing route information
 
 
-The HL7 v2 approach to granularity emphasizes re-use of "patterns" of information.
-Extensibility: HL7 v2 provides an extensibility mechanism through the use of "Z-segments"
+- The HL7 v2 approach to granularity emphasizes re-use of "patterns" of information.
+- Extensibility: HL7 v2 provides an extensibility mechanism through the use of "Z-segments". Extensions are supposed to be restricted to data elements that do not affect the meaning of the "standard" segments. FHIR Extensions, on the other hand, can appear at any level (including within data types)
+
+- Inter-version compatibility: HL7 version 2 has strict processes for maintaining forward and backward compatibility. Content can only be added to the end of existing fields, components, etc. Applications are expected to ignore unexpected content or repetitions. FHIR promises similar compatibility rules. The path to an element within a FHIR instance will remain unchanged in future versions.
+
+- Human readability: In general, HL7 v2 instances do not provide for human readable versions of the content exchanged. While some systems may make use of NTE segments to provide a human-readable rendering of all or part of a message payload, the rules for when or if this occurs is site-specific. FHIR requires human readable content to be provided for each resource.
