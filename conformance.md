@@ -60,3 +60,20 @@ Data elements defined in resources and data types have 3 properties that are dir
    Is-Modifier is a boolean property that is assigned when an element is defined, either as part of the base resource contents in this specification, or when extensions are defined.
 
    An element is a modifier if and only if it cannot be safely ignored because its value, or its meaning if missing, may cause the interpretation of the containing element or one of its descendants to no longer conform to the stated definition for the element. Typical examples of elements that are labeled "Is-Modifier" are elements such as "status", "active", "refuted", or "certainty" that invert or negate the meaning of the resource (or element) that contains them.
+
+- MustSupport 
+  Labeling an element MustSupport means that implementations that produce or consume resources SHALL provide "support" for the element in some meaningful way. Because the base FHIR specification is intended to be independent of any particular implementation context, no elements are flagged as mustSupport=true as part of the base specification. This flag is intended for use in profiles that have a defined implementation context.
+
+  For this reason, the specification itself never labels any elements as MustSupport. This is done in StructureDefinitions, where the profile labels an element as mustSupport=true. When a profile does this, it SHALL also make clear exactly what kind of "support" is required, as this could involve expectations around what a system must store, display, allow data capture of, include in decision logic, pass on to other data consumers, etc.
+
+- Constraints 
+  All elements may have constraints attached to them (also known as 'invariants'). Constraints defined on an element have the following properties:
+
+  - Key: Identifies the constraint uniquely amongst all the constraints in the context - typically, this is used to refer to the constraint in an error message
+  - Requirements: An explanation of why the constraint has been applied - what harmful conditions are being avoided
+  - Severity: The severity of the invariant - see below
+  - Human Description: A human description of the rule intended to be shown as the explanation for a message when the constraint is not met
+  - Expression: A FHIRPath expression that must evaluate to true when run on the element
+  - XPath: An XPath expression that must evaluate to true when run on the element in the XML representation
+
+Many constraints are defined in the base specification. In addition, additional constraints may be defined in profiles that apply to resources. Systems are not required to evaluate the constraints, just as they are not required to check for conformance, or schema validity. However, systems SHOULD always ensure that all resources are valid against all applicable constraints.
