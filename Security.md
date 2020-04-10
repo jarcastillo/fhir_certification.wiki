@@ -64,3 +64,65 @@ Client, such as user identity, user role, location, level of assurance
 Resource, such as confidentiality, sensitivity, type of data, date ranges covered by the data, author of the data
 Patient, such as the patient identity, patient relationship to the user, patient consent policies
 Context of the transaction, system identity, time-of-day, purpose of use, workflow state, and transport security
+
+# Security Labels 
+
+A security label is a concept attached to a resource or bundle that provides specific security metadata about the information it is fixed to. The Access Control decision engine uses the security label together with any provenance resources associated with the resource and other metadata (e.g. the resource type, resource contents, etc.) to
+
+- approve read, change, and other operations
+- determine what resources can be returned
+- determine what handling caveats must be conveyed with the data
+- Security Labels enable more data to flow as they enable policy fragments to accompany the resource data.
+
+The intent of a security label is that the recipient of resources or bundles with security-tags is obligated to enforce the handling caveats of the tags and carry the security labels forward as appropriate.
+
+Local agreements and implementation profiles for the use security labels should describe how the security labels connect to the relevant consent and policy statements, and in particular:
+
+- Which Security Labels are able to be used
+- What to do if a resource has an unrecognized security label on it
+- Authoring obligations around security labels
+- Operational implications of security labels
+
+A security label is represented as a Coding, with the following important properties:
+
+system	The coding scheme from which label is taken (see code system URI, and below)
+code	a code from the coding scheme that identifies the security label and code is a value from the code system
+display	The display form for the code (mostly for use when a system doesn't recognize the code)
+An example XML Patient Resource with a "Restricted" tag associated with it, as represented in an HTTP response:
+```
+<Patient xmlns="http://hl7.org/fhir">
+  <meta>
+    <security>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-Confidentiality"/>
+      <code value="R"/>
+      <display value="Restricted"/>
+    </security>
+  </meta>
+...  [snip] ...
+</Patient>
+```
+A JSON search result that includes a resource that the receiving application must delete all copies of the resource after using it:
+```
+{
+  "resourceType" : "Bundle",
+  "type" : "searchset",
+  ... other headers etc.....
+  "entry" : [
+     ... other entries ....
+     {
+       "resource": {
+         "id" : "1",
+         "meta" : {
+           "security" : [{
+             "system" : "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+             "code" : "DELAU",
+             "display" : "delete after use"
+           }]
+         }
+         ... other content etc.....
+       }
+     },
+     ... other entries ....
+  ]
+}
+```
