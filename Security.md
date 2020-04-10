@@ -126,3 +126,22 @@ A JSON search result that includes a resource that the receiving application mus
   ]
 }
 ```
+
+# Security and Privacy Module 
+
+The Security and Privacy Module describes how to protect a FHIR server (through access control and authorization), how to document what permissions a user has granted (consent), and how to keep records about what events have been performed (audit logging and provenance). FHIR does not mandate a single technical approach to security and privacy; rather, the specification provides a set of building blocks that can be applied to create secure, private systems.
+
+- Security 
+ FHIR is focused on the data access methods and encoding leveraging existing Security solutions. Security in FHIR needs to focus on the set of considerations required to ensure that data can be discovered, accessed, or altered only in accordance with expectations and policies. Implementation should leverage existing security standards and implementations to ensure that:
+
+ - All communications can be encrypted to prevent unauthorized access.
+ - No information leaks when errors occur
+ - No active script content can be injected into narrative resources
+ - Full audit trails can be constructed and used to detect anomalous access patterns
+
+- Privacy 
+ Privacy in FHIR includes the set of considerations required to ensure that individual data are treated according to an individual's Privacy Principles and Privacy-By-Design. FHIR includes implementation guidance to ensure that:
+
+ - Individual preferences can be communicated through standards-based protocols (e.g., OAuth, User-Managed Access) or using an explicit FHIR representation (Consent)
+ - Resources can be tagged to indicate the sensitivity or confidentiality of the data they represent (Security Labels)
+ - Data access records and audit logs can be shared with individuals, e.g. for accounting of disclosures (Audit Event)
