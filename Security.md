@@ -151,3 +151,9 @@ The Security and Privacy Module describes how to protect a FHIR server (through 
   - Query Parameters Considerations Use-Case - When a user has restricted rights but attempts to do a query they do not have rights to, they should not be given the data. 
   - User Identity and Access Context: Use case - "Access to protected Resources are enabled though user Role-Based, Context-Based, and/or Attribute-Based Access Control."
   -  Audit Logging: Use case: "A FHIR server should keep a complete, tamper-proof log of all API access and other security- and privacy-relevant events"; using a AuditEvent FHIR Resource
+  - Accounting of Disclosures and/or Access Report 
+Use case: "A Patient should be offered a report that informs about how their data is Collected, Used, and Disclosed." ; using a AuditEvent FHIR Resource
+  - Privacy Consent: Use case - "Documentation of a Patient's Privacy Consent Directive - rules for Collection, Use, and Disclosure of their health data."; Using a FHIR consent resource
+  - Provenance:  Use case - "All FHIR Resources should be capable of having the Provenance fully described."
+    Approach: FHIR provides the Provenance resource suitable for use by FHIR clients and servers to record the full provenance details: who, what, where, when, and why. 
+    The provenance FHIR resources is related directly whit the digital Signature
