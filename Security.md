@@ -29,6 +29,38 @@ The security system includes the following subsystems:
 
 FHIR does specify is a way to apply security labels to resources so that a security system may use these (along with the contents of the resources if appropriate) to determine whether a user is authorized to perform a particular FHIR operation or not.
 
-# Anonymous READ Access Resources 
+# Security and Privacy Considerations 
+
+The appropriate protections for Privacy and Security are specific to the risks to Privacy and the risks to Security of that data being protected. This concept of appropriate protections is a very specific thing to the actual data. 
+
+- Anonymous READ Access Resources 
 These resources tend to not contain any individual data, or business sensitive data. Most often these Resources will be available for anonymous access, meaning there is no access control based on the user or system requesting. 
 
+- Business Sensitive Resources 
+These Resources tend to not contain any individual data, but do have data that describe business or service sensitive data.
+
+- Individual Sensitive 
+These Resources do NOT contain Patient data, but do contain individual information about other participants. These other individuals are Practitioners, PractionerRole, CareTeam, or other users. These identities are needed to enable the practice of healthcare. 
+
+- Patient Sensitive 
+These Resources make up the bulk of FHIR and therefore are the most commonly understood. These Resources contain highly sensitive health information, or are closely linked to highly sensitive health information. These Resources will often use the security labels to differentiate various confidentiality levels within this broad group of Patient Sensitive data.
+
+- Not classified 
+Some Resources can be used for a wide scope of use-cases that span very sensitive to very non-sensitive. These Resources do not fall into any of the above classifications, as their sensitivity is highly variable. These Resources will need special handling. These Resources often contain metadata that describes the content in a way that can be used for Access Control decisions.
+
+# Authorization/Access Control
+
+A holder of data should not allow the data to be communicated unless there are enough assurances that the other party is authorized to receive it. This is true for a client creating a resource through a PUT/POST, as much as it is true for a server returning resources on a GET. The presumption is that without proper authorization, to the satisfaction of the data holder, the data does not get communicated.
+
+Two of the classic Access Control models are: Role-Based Access Control (RBAC), and Attribute-Based Access Control (ABAC).
+
+- In Role-Based Access Control (RBAC), permissions are operations on an object that a user wishes to access. Permissions are grouped into roles. A role characterizes the functions a user can perform. Roles are assigned to users.
+
+- In Attribute-Based Access Control (ABAC), a user requests to perform operations on objects. That user's access request is granted or denied based on a set of access control policies that are specified in terms of attributes and conditions. FHIR readily enables ABAC, as instances of a Resource in FHIR (again, Resources are object types) can have attributes associated with them.
+
+The rules behind the access control decision are often very complex, and potentially depend on information sourced from:
+
+Client, such as user identity, user role, location, level of assurance
+Resource, such as confidentiality, sensitivity, type of data, date ranges covered by the data, author of the data
+Patient, such as the patient identity, patient relationship to the user, patient consent policies
+Context of the transaction, system identity, time-of-day, purpose of use, workflow state, and transport security
