@@ -55,9 +55,9 @@ Each resource contains an element "meta", of type "Meta", which is a set of meta
 
 ## There are 3 different versions of interest for a resource:
 
-The Record Version: changes each time the resource changes (usually managed by a server)
-The Business version: changes each time the content in the resources changes (managed by a human author or by business policy)
-The FHIR Version: the version of FHIR in which the resource is represented (controlled by the author of the resource)
+- The Record Version: changes each time the resource changes (usually managed by a server)
+- The Business version: changes each time the content in the resources changes (managed by a human author or by business policy)
+- The FHIR Version: the version of FHIR in which the resource is represented (controlled by the author of the resource)
 
 ## Tags, Profiles, and Security Labels 
 These 3 metadata attributes are part of the resource, but are never used to keep information that needs to be understood when interpreting the content of a resource; their function is limited to finding and controlling access to the resource, and connecting resources to technical or clinical workflow.
