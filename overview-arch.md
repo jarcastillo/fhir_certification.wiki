@@ -77,6 +77,6 @@ Para mas claridad [ver](http://hl7.org/fhir/framework-2.png)
 
 The framework serves three primary purposes:
 
-1- Organize resource for navigation and identification
-2- Classify resources into categories based on common sense groupings or patterns describing expected structures and/or behaviors amongst resources in the same category
-3- Disseminate resources across layers to stratify relative common-ness with the most common resources in the top layers
+1. - Organize resource for navigation and identification
+2. - Classify resources into categories based on common sense groupings or patterns describing expected structures and/or behaviors amongst resources in the same category
+3. - Disseminate resources across layers to stratify relative common-ness with the most common resources in the top layers
