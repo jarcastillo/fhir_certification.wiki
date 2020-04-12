@@ -39,7 +39,7 @@ The Diagnostics Module provides an overview and guide to the FHIR content that a
 ##  Workflow Module
 The workflow module focuses on the coordination of activities within and across systems. This includes three primary aspects:
 
-1.How do we ask for another person, device or system to do something?
+1. How do we ask for another person, device or system to do something?
 2. How do we track the linkages and dependencies between activities - actions to their authorizations, complex activities to individual steps, protocols to plans to orders, etc.?
 3. How do we define what activities are possible and the expected order and dependencies of the steps within those activities? I.e. process/orchestration definition
 
